@@ -1,0 +1,1661 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>عالم الروايات والقصص</title>
+    <style>
+        :root {
+            --primary-color: #0030cc;
+            --secondary-color: #41a300;
+            --accent-color: #cc008f;
+            --light-bg: #f8f9fa;
+            --dark-bg: #343a40;
+            --text-color: #333;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 1000px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .navbar a:hover:before {
+            left: 100%;
+        }
+        
+        .navbar a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        h1 {
+            margin-top: 20px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar {
+            margin: 30px auto;
+            text-align: center;
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .search-bar input {
+            padding: 15px 50px 15px 15px;
+            width: 100%;
+            font-size: 18px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-color);
+            outline: none;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .search-bar input:focus {
+            box-shadow: 0 0 15px var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-color);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .books-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+        
+        .book {
+            background: #fff;
+            padding: 15px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        
+        .book:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .book:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .book img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .book:hover img {
+            transform: scale(1.05);
+        }
+        
+        .book h3 {
+            font-size: 16px;
+            margin: 10px 0;
+            color: var(--dark-bg);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .book-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .book a {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            flex-grow: 1;
+            text-align: center;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+        
+        .book a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: #ccc;
+            transition: all 0.3s;
+            border: none;
+            outline: none;
+            box-shadow: var(--shadow);
+            z-index: 2;
+        }
+        
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        .favorite-btn.active {
+            color: #ff4d4d;
+            animation: pulse 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .remove-favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        
+        .remove-favorite-btn:hover {
+            background-color: #cc0000;
+            transform: scale(1.1);
+        }
+        
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all 0.3s;
+            margin-left: 5px;
+            box-shadow: var(--shadow);
+        }
+        
+        .share-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .share-btn i {
+            margin-left: 5px;
+        }
+
+        /* ستايل للأقسام الأخرى */
+        .main-content {
+            flex-grow: 1;
+        }
+
+        .section-content {
+            background-color: white;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            min-height: 300px;
+            text-align: right;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .section-content h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .section-content p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ستايل خاص بصفحة التواصل */
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            text-align: right;
+        }
+        
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 48, 204, 0.3);
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .contact-form input[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form input[type="submit"]:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #555;
+            padding: 20px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+        }
+        
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .empty-favorites-message {
+            font-size: 1.2em;
+            color: #666;
+            padding: 50px;
+            text-align: center;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+        }
+        
+        .empty-favorites-message a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .empty-favorites-message a:hover {
+            text-decoration: underline;
+        }
+
+        /* ستايل التذييل (Footer) */
+        .footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .footer .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .footer .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .footer .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer p {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        /* تحسينات للهواتف */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .navbar a {
+                font-size: 16px;
+                padding: 6px 12px;
+            }
+            
+            .book {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .filter-buttons {
+                gap: 5px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            
+            .section-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="navbar">
+            <a href="#" data-section="home">الرئيسية</a>
+            <a href="#" data-section="about">من نحن</a>
+            <a href="#" data-section="contact">تواصل معنا</a>
+            <a href="#" data-section="favorites">المفضلة</a>
+        </div>
+
+        <div class="main-content">
+            <div id="home" class="section-content active">
+                <h1>عالم الروايات والقصص</h1>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="ابحث هنا ستجد ما تفضله نحن هنا لخدمتك" onkeyup="filterBooks()">
+                    <div class="search-icon" onclick="focusSearch()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="روايات">روايات</button>
+                    <button class="filter-btn" data-filter="قصص">قصص</button>
+                    <button class="filter-btn" data-filter="أطفال">أطفال</button>
+                    <button class="filter-btn" data-filter="كتب">كتب</button>
+                </div>
+                
+                <div class="books-grid" id="booksContainer">
+                    <!-- سيتم ملء هذا القسم بالكتب عبر الجافاسكربت -->
+                </div>
+            </div>
+
+            <div id="about" class="section-content">
+                <h1>من نحن - عالم الروايات والقصص</h1>
+                <p>مرحبًا بك في <strong>عالم الروايات والقصص</strong>، وجهتك المفضلة لاكتشاف أروع وأمتع الأعمال الأدبية! نحن نؤمن بقوة الكلمة وتأثير القصص على الروح، ولذلك سعينا لإنشاء مكتبة إلكترونية شاملة تجمع بين أيدي القراء أندر وأجمل الروايات والقصص من مختلف الأنواع والثقافات.</p>
+                <p>هدفنا هو توفير تجربة قراءة ممتعة وسهلة، حيث يمكنك البحث عن رواياتك المفضلة، استكشاف أعمال جديدة، وحفظ ما يعجبك في قائمتك الخاصة.</p>
+                <p>نحن نعمل باستمرار على تحديث مكتبتنا وإضافة المزيد من المحتوى القيم لضمان أن تجد دائمًا ما يشبع فضولك الأدبي. نتمنى لك رحلة ممتعة في عالمنا المليء بالخيال والإبداع!</p>
+            </div>
+
+            <div id="contact" class="section-content">
+                <h1>تواصل معنا</h1>
+                <p>نحن سعداء بتلقي ملاحظاتكم، استفساراتكم، واقتراحاتكم. لا تترددوا في التواصل معنا عبر النموذج أدناه:</p>
+
+                <form class="contact-form" action="#" method="POST" onsubmit="handleContactForm(event)">
+                    <label for="contactName">الاسم:</label>
+                    <input type="text" id="contactName" name="name" required>
+
+                    <label for="contactEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="contactEmail" name="email" required>
+
+                    <label for="contactMessage">الرسالة:</label>
+                    <textarea id="contactMessage" name="message" rows="6" required></textarea>
+
+                    <input type="submit" value="إرسال الرسالة">
+                </form>
+
+                <div class="contact-info">
+                    <p>أو يمكنكم التواصل معنا مباشرة عبر:</p>
+                    <p>البريد الإلكتروني: <a href="mailto:worldfantasty983@gmail.com">worldfantasty983@gmail.com</a></p>
+                    <p>الهاتف: +966 562201517 (اختياري)</p>
+                </div>
+            </div>
+
+            <div id="favorites" class="section-content">
+                <h1>رواياتي المفضلة</h1>
+                <div id="favoriteBooksContainer" class="books-grid">
+                    <!-- سيتم ملء هذا القسم بالكتب المفضلة عبر الجافاسكربت -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/19BBwert6A/?mibextid=qi2Omg" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/ahmedelgendy4574/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/world_fant7495" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="+966562201517" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2024 عالم الروايات والقصص. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // تعريف بيانات الروايات ككائن (Object)
+        const allBooks = [
+             {
+                id: 'zicola1',
+                title: 'رواية ارض زيكولا الجزء الاول',
+                author: 'عمرو عبد الحميد',
+                image: 'images/ارض زيكولا -الجزء الاول-للكاتب عمر عبد الحميد.jpg',
+                pdf: 'books/ارض زيكولا- الجزء الاول - للكاتب عمرو عبد الحميد.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'zicola2',
+                title: 'رواية ارض زيكولا الجزء الثاني اماريتا',
+                author: 'عمرو عبد الحميد',
+                image: 'images/ارض زيكولا- الجزء الثاني- اماريتا- للكاتب عمرو عبد الحميد.jpeg',
+                pdf: 'books/ارض زيكولا- الجزء الثاني- اماريتا- للكاتب عمرو عبد الحميد.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'zicola3',
+                title: 'رواية ارض زيكولا الجزء الثالث وادي الذئاب المنسية',
+                author: 'عمرو عبد الحميد',
+                image: 'images/ارض زيكولا- الجزء الثال- وادي الذئاب المنسية- للكاتب عمرو عبد الحميد.jpeg',
+                pdf: 'books/ارض زيكولا- الجزء الثال- وادي الذئاب المنسية- للكاتب عمرو عبد الحميد.pdf',
+              category: 'روايات',
+            },
+            {
+                id: 'crime_orient_express',
+                title: 'رواية جريمة في قطار الشرق السريع',
+                author: 'أجاثا كريستي',
+                image: 'images/جريمة في قطار الشرق السريع- للكاتبة هيركيول بوارو.jpg',
+                pdf: 'books/جريمة في قطار الشرق السريع- للكاتبة هيركيول بوارو.pdf',
+              category: 'روايات',
+            },
+            {
+                id: 'hebrew_female',
+                title: 'رواية في قلبي أنثى عبرية',
+                author: 'خولة حمدي',
+                image: 'images/رواية في قلبي أنثى عبرية-للكاتبة خولة حمدي.jpg',
+                pdf: 'books/رواية في قلبي أنثى عبرية-للكاتبة خولة حمدي.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'azazel',
+                title: 'رواية عزازيل',
+                author: 'يوسف زيدان',
+                image: 'images/رواية عزازيل للكاتب يوسف زيدان.jpg',
+                pdf: 'books/رواية عزازيل للكاتب يوسف زيدان.pdf',
+               category: 'روايات',
+            },
+            {
+                id: 'arsis1',
+                title: 'رواية ارسس الجزء الاول',
+                author: 'احمد ال حمدان',
+                image: 'images/ارسس- الجزء الاول- للكاتب احمد ال حمدان.jpg',
+                pdf: 'books/ارسس- الجزء الاول- للكاتب احمد ال حمدان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'arsis2',
+                title: 'رواية ارسس الجزء الثاني',
+                author: 'احمد ال حمدان',
+                image: 'images/ارسس- الجزء الثاني- للكاتب احمد ال حمدان.webp',
+                pdf: 'books/ارسس- الجزء الثاني- للكاتب احمد ال حمدان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'utopia',
+                title: 'رواية يوتوبيا',
+                author: 'احمد خالد توفيق',
+                image: 'images/يوتوبيا- احمد خالد توفيق.jpg',
+                pdf: 'books/يوتوبيا- احمد خالد توفيق.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'jumana',
+                title: 'رواية جومانا',
+                author: 'احمد ال حمدان',
+                image: 'images/جومانا  - أحمد آل حمدان.jpg',
+                pdf: 'books/جومانا  - أحمد آل حمدان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'quran_messages',
+                title: 'كتاب رسائل من القران',
+                author: 'ادهم شرقاوي',
+                image: 'images/كتاب رسائل من القرآن- أدهم شرقاوي.jpg',
+                pdf: 'books/كتاب رسائل من القرآن- أدهم شرقاوي.pdf',
+                category: 'كتب',
+            },
+            {
+                id: 'city_voice',
+                title: 'رواية صوت في قلب المدينة',
+                author: 'ميرا هشام',
+                image: 'images/صوت في قلب المدينة  - ميرا هشام.png',
+                pdf: 'books/صوت في قلب المدينة  - ميرا هشام.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'ababeel',
+                title: 'رواية ابابيل',
+                author: 'احمد ال حمدان',
+                image: 'images/رواية أبابيل- أحمد آل حمدان.webp',
+                pdf: 'books/رواية أبابيل- أحمد آل حمدان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'jassasah',
+                title: 'رواية الجساسة',
+                author: 'احمد ال حمدان',
+                image: 'images/رواية الجساسة  - أحمد آل حمدان.jpg',
+                pdf: 'books/رواية الجساسة  - أحمد آل حمدان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'sijil',
+                title: 'رواية السجيل',
+                author: 'احمد ال حمدان',
+                image: 'images/رواية السجيل  - أحمد آل حمدان.webp',
+                pdf: 'books/رواية السجيل  - أحمد آل حمدان.pdf',
+               category: 'روايات',
+            },
+            {
+                id: 'larsia',
+                title: 'رواية لارسيا',
+                author: 'نجاح سلامة',
+                image: 'images/رواية لارسيا- نجاح سلامة.jpg',
+                pdf: 'books/رواية لارسيا- نجاح سلامة.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'intrista',
+                title: 'رواية انتريستا',
+                author: 'نجاح سلامة',
+                image: 'images/رواية انتريستا- نجاح سلامة.png',
+                pdf: 'books/رواية انتريستا- نجاح سلامة.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'damo',
+                title: 'رواية دمو',
+                author: 'نجاح سلامة',
+                image: 'images/رواية دمو- نجاح سلامة.jpg',
+                pdf: 'books/رواية دمو- نجاح سلامة.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'les_miserables',
+                title: 'رواية البؤساء',
+                author: 'فيكتور هيجو',
+                image: 'images/رواية البؤساء- فيكتور هيجو.jpg',
+                pdf: 'books/رواية البؤساء- فيكتور هيجو.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'sahih_bukhari',
+                title: 'كتاب صحيح البخاري',
+                author: 'محمد بن اسماعيل البخاري',
+                image: 'images/كتاب صحيح البخاري- محمد بن اسماعيل البخاري.png',
+                pdf: 'books/كتاب صحيح البخاري- محمد بن اسماعيل البخاري.pdf',
+                category: 'كتب',
+            },
+            {
+                id: 'neighbors1',
+                title: 'رواية جارتين الجزء الاول',
+                author: 'عمرو عبد الحميد',
+                image: 'images/رواية جارتين- الجزء الاول- عمرو بد الحميد.jpg',
+                pdf: 'books/رواية جارتين- الجزء الاول- عمرو بد الحميد.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'neighbors2',
+                title: 'رواية دقات الشامو الجزء الثاني رواية جارتين',
+                author: 'عمرو عبد الحميد',
+                image: 'images/رواية جارتين- الجزء الثاني- دقات الشامو- عمرو عبد الحميد.jpg',
+                pdf: 'books/رواية جارتين- الجزء الثاني- دقات الشامو- عمرو عبد الحميد.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'neighbors3',
+                title: 'رواية امواج اكما الجزء الثالث رواية جارتين',
+                author: 'عمرو عبد الحميد',
+                image: 'images/رواية جارتين- الجزء الثالث- امواج اكما- عمرو عبد الحميد.jpg',
+                pdf: 'books/رواية جارتين- الجزء الثالث- امواج اكما- عمرو عبد الحميد.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'devils_league',
+                title: 'رواية عصبة الشياطين',
+                author: 'اسامة المسلم',
+                image: 'images/رواية عصبة الشياطين- اسامة المسلم.jpg',
+                pdf: 'books/رواية عصبة الشياطين- اسامة المسلم.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'lion_den',
+                title: 'رواية عرين الاسد بساتين عربستان6',
+                author: 'اسامة المسلم',
+                image: 'images/روايةعرين الاسد بساتين عربستان6 للكاتب اسامة المسلم.jpg',
+                pdf: 'books/روايةعرين الاسد بساتين عربستان6 للكاتب اسامة المسلم.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'buh_raihana',
+                title: 'رواية بوح ريحانة',
+                author: 'كاردينيا الغوازي',
+                image: 'images/رواية بوح ريحانة للكاتبة كاردينيا الغوازي.jpg',
+                pdf: 'books/رواية بوح ريحانة للكاتبة كاردينيا الغوازي.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'asyos',
+                title: 'رواية اسيوس',
+                author: 'مروة جمال',
+                image: 'images/رواية اسيوس للكاتبة مروة جمال.jpg',
+                pdf: 'books/رواية اسيوس للكاتبة مروة جمال.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'scorpio1',
+                title: 'رواية سكربيوس',
+                author: 'شهد قربان',
+                image: 'images/رواية سكربيوس للكاتبة شهد قربان.jpg',
+                pdf: 'books/رواية سكربيوس للكاتبة شهد قربان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'yodos',
+                title: 'رواية يودوس',
+                author: 'مروة جمال',
+                image: 'images/رواية يودوس للكاتبة مروة جمال.jpg',
+                pdf: 'books/رواية يودوس للكاتبة مروة جمال.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'scorpio2',
+                title: 'رواية سكربيوس2',
+                author: 'شهد قربان',
+                image: 'images/رواية سكربيوس2 للكاتبة شهد قربان.jpg',
+                pdf: 'books/رواية سكربيوس2 للكاتبة شهد قربان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'silence_jiad',
+                title: 'رواية صمت جياد',
+                author: 'مروة جمال',
+                image: 'images/رواية صمت جياد للكاتبة مروة جمال.jpg',
+                pdf: 'books/رواية صمت جياد للكاتبة مروة جمال.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'lost_love',
+                title: 'رواية الحب الضائع',
+                author: 'طه حسين',
+                image: 'images/رواية الحب الضائع للكاتب طه حسين.jpg',
+                pdf: 'books/رواية الحب الضائع للكاتب طه حسين.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'love_stronger',
+                title: 'رواية الحب اقوى',
+                author: 'رئف خوري',
+                image: 'images/رواية الحب اقوى للكاتبة رئف خوري.jpg',
+                pdf: 'books/رواية الحب اقوى للكاتبة رئف خوري.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'lady_maqam',
+                title: 'رواية سيدة المقام',
+                author: 'واسيني الاعرج',
+                image: 'images/رواية سيدة المقام للكاتبة واسيني الاعرج.jpg',
+                pdf: 'books/رواية سيدة المقام للكاتبة واسيني الاعرج.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'animal_stories_kids',
+                title: 'قصص الحيوان للاطفال',
+                author: 'غير محدد',
+                image: 'images/قصص الحيوان للاطفال.jpg',
+                pdf: 'books/قصص الحيوان للاطفال.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'neglected_advice_kids',
+                title: 'كتاب نصائح مهملة للاطفال',
+                author: 'زكريا تامر',
+                image: 'images/كتاب نصائح مهملة للاطفال زكريا تامر.jpg',
+                pdf: 'books/كتاب نصائح مهملة للاطفال زكريا تامر.pdf',
+                category: 'كتب',
+            },
+            {
+                id: 'sahaba_stories_kids',
+                title: 'قصص الصحابة للاطفال',
+                author: 'غير محدد',
+                image: 'images/قصص الصحابة للاطفال.jpg',
+                pdf: 'books/قصص الصحابة للاطفال.pdf',
+                category: 'كتب',
+            },
+            {
+                id: 'world_stories_kids',
+                title: 'قصص عالمية للاطفال',
+                author: 'غير محدد',
+                image: 'images/قصص عالمية للاطفال.jpg',
+                pdf: 'books/قصص عالمية للاطفال.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'prophets_stories_kids',
+                title: 'قصص النبيين للاطفال',
+                author: 'غير محدد',
+                image: 'images/قصص النبيين للاطفال.jpg',
+                pdf: 'books/قصص النبيين للاطفال.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'harun_rasheed_kids',
+                title: 'هارون الرشيد قصص للاطفال',
+                author: 'غير محدد',
+                image: 'images/هارون الرشيدقصص للاطفال.jpg',
+                pdf: 'books/هارون الرشيدقصص للاطفال.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'arab_stories1',
+                title: 'قصص العرب الجزء 1',
+                author: 'ابراهيم شمس الدين',
+                image: 'images/قصص العرب الجزء 1 للكاتب ابراهيم شمس الدين.jpg',
+                pdf: 'books/قصص العرب الجزء 1 للكاتب ابراهيم شمس الدين.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'arab_stories2',
+                title: 'قصص العرب الجزء2',
+                author: 'ابراهيم شمس الدين',
+                image: 'images/قصص العرب الجزء2 للكاتب ابراهيم شمس الدين.jpg',
+                pdf: 'books/قصص العرب الجزء2 للكاتب ابراهيم شمس الدين.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'arab_stories3',
+                title: 'قصص العرب الجزء3',
+                author: 'ابراهيم شمس الدين',
+                image: 'images/قصص العرب الجزء3 للكاتب ابراهيم شمس الدين.jpg',
+                pdf: 'books/قصص العرب الجزء3 للكاتب ابراهيم شمس الدين.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'arab_stories4',
+                title: 'قصص العرب الجزء4',
+                author: 'ابراهيم شمس الدين',
+                image: 'images/قصص العرب الجزء4 للكاتب ابراهيم شمس الدين.jpg',
+                pdf: 'books/قصص العرب الجزء4 للكاتب ابراهيم شمس الدين.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'write_not_eaten',
+                title: 'رواية اكتب حتى لا يأكلني الشيطان',
+                author: 'مريم الحبسي',
+                image: 'images/رواية اكتب حتى لا ياكلني الشيطان.webp',
+                pdf: 'books/رواية اكتب حتى لا ياكلني الشيطان.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'death_building',
+                title: 'رواية عمارة الموت',
+                author: 'داليا محمد رضا',
+                image: 'images/عمارة الموت.jpg',
+                pdf: 'books/عمارة الموت.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'woman_jinn_world',
+                title: 'رواية امراة من عالم الجن',
+                author: 'محمود مصطفى عبد المجيد',
+                image: 'images/امرأة من عالم الجن.webp',
+                pdf: 'books/امرأة من عالم الجن.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'eve_hijab',
+                title: 'رواية حواء والحجاب',
+                author: 'محمود مصطفى عبد المجيد',
+                image: 'images/حواء والحجاب.webp',
+                pdf: 'books/حواء والحجاب.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'room_207',
+                title: 'رواية غرفة207',
+                author: 'احمد خالد توفيق',
+                image: 'images/رواية فرفة 207.webp',
+                pdf: 'books/رواية فرفة 207.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the case of_set elhassan',
+                title: 'رواية قضية الحسن',
+                author: 'ميرنا المهدي',
+                image: 'images/قضية ست الحسن.jpg',
+                pdf: 'books/قضية ست الحسن.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the case of_bitter almonds',
+                title: 'رواية قضية لوز مر',
+                author: 'ميرنا المهدي ',
+                image: 'images/قضية لوز مر.jpg',
+                pdf: 'books/قضية لوز مر.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'gooseberry case_novel',
+                title: 'رواية قضية عنب الثعلب',
+                author: 'ميرنا المهدي',
+                image: 'images/قضية عنب الثعلب.jpg',
+                pdf: 'books/قضية عنب الثعلب.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'رواية قضية ذيل القطة',
+                title: 'رواية قضية ذيل القطة',
+                author: 'ميرنا المهدي',
+                image:'images/قضية ذيل القطة.jpg',
+                pdf: 'books/رواية قضية ذيل القطة.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'azar novel',
+                title: 'رواية ازر',
+                author: 'احمد ال حمدان',
+                image:'images/رواية ازر.jpg',
+                pdf:'books/رواية ازر.pdf', 
+                category: 'روايات',  
+            },
+            {
+                id: 'bomb novel for personal use',
+                title: 'رواية قنبلة للاستخدام الشخصي',
+                author: 'ميرنا المهدي',
+                image: 'images/قنبلة للاستخدام الشخصي.jpg',
+                pdf: 'books/رواية قنبلة للاسخدام الشخصي.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the novel of icadoli',
+                title: 'رواية ايكادولي',
+                author: 'حنان لاشين',
+                image: 'images/ايكادولي.jpg',
+                pdf: 'books/رواية ايكادولي.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'opal novel',
+                title: ' رواية اوبال',
+                author: 'حنان لاشين',
+                image: 'images/اوبال.jpg',
+                pdf: 'books/رواية اوبال.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the novel of amanos',
+                title: 'رواية امانوس',
+                author: 'حنان لاشين',
+                image: 'images/امانوس.jpg',
+                pdf: 'books/رواية امانوس.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'quikol novel',
+                title: 'رواية كويكول',
+                author: 'حنان لاشين',
+                image: 'images/كويكول.jpg',
+                pdf: 'books/رواية كويكول.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'socotra novel',
+                title: 'رواية سقطري',
+                author: 'حنان لاشين',
+                image:'images/سقطري.jpg',
+                pdf: 'books/رواية سقطري.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'siroush novel',
+                title: 'رواية سيروش',
+                author: 'حنان لاشين',
+                image:'images/سيروش.jpg',
+                pdf: 'books/رواية سيروش.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'abadol novel',
+                title: 'رواية ابادول',
+                author: 'حنان لاشين',
+                image:'images/ابادول.jpg',
+                pdf: 'books/رواية ابادول.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the story of the nut branches 1',
+                title: '1 رواية غصون البندق',
+                author: 'منى سلامة',
+                image:'images/غصون البندق 1.jpg',
+                pdf: 'books/رواية غصون البندق 1.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the story of the nut branches 2',
+                title: 'رواية غصون البندق 2 ',
+                author: 'منى سلامة',
+                image:'images/غصون البندق 2.jpg',
+                pdf: 'books/رواية غصون البندق 2.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'novel 005',
+                title: 'رواية 005',
+                author: 'شهد قربان',
+                image:'images/005.jpg',
+                pdf: 'books/رواية 005.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'stockholm novel',
+                title: 'رواية ستوكهولم',
+                author: 'شهد قربان',
+                image:'images/سنوكهولم.webp',
+                pdf: 'books/رواية ستوكهولم.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'the baron’s novel',
+                title: 'رواية البارون',
+                author: 'شهد قربان',
+                image:'images/البارون.jpg',
+                pdf: 'books/رواية البارون.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'akrot’s novel',
+                title: 'كتاب عاكروت',
+                author: 'خالد الصفتي',
+                image:'images/عاكروت.jpg',
+                pdf: 'books/رواية عاكروت.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'the gun novel',
+                title: 'كتاب المسدس',
+                author: 'خالد الصفتي',
+                image:'images/المسدس.jpg',
+                pdf: 'books/رواية المسدس.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'the bitter honey novel',
+                title: 'كتاب العسل المر',
+                author: 'خالد الصفتي',
+                image:'images/العسل المر.jpg',
+                pdf: 'books/رواية العسل المر.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'the mystery bag novel',
+                title: 'كتاب الحقيبة الغامضة',
+                author: 'خالد الصفتي',
+                image:'images/الحقيبة الغامضة.jpg',
+                pdf: 'books/رواية الحقيبة الغامضة.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'makaroty novel',
+                title: 'كتاب مكروني',
+                author: 'خالد الصفتي',
+                image:'images/مكروني.jpg',
+                pdf: 'books/رواية مكروني.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'a horror novel in the city',
+                title: 'كتاب رعب في المدينة',
+                author: 'خالد الصفتي',
+                image:'images/رغب في المدينة.jpg',
+                pdf: 'books/رواية رعب في المدينة.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية مغامرة في قلب التاريخ',
+                title: 'كتاب مغامرة في قلب التاريخ',
+                author: 'خالد الصفتي',
+                image:'images/مغامرة في قلب التاريخ.jpg',
+                pdf: 'books/رواية مغامرة في قلب التاريخ.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية حدث في حلوان',
+                title: 'كتاب حدث في حلوان',
+                author: 'خالد الصفتي',
+                image:'images/حدث في حلوان.jpg',
+                pdf: 'books/رواية حدث في حلوان.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية غروب وغروب',
+                title: 'كتاب غروب وغروب',
+                author: 'خالد الصفتي',
+                image:'images/غروب وغروب.jpg',
+                pdf: 'books/رواية غروب وغروب.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية جنو الفول',
+                title: 'كتاب جنون الفول ',
+                author: 'خالد الصفتي',
+                image:'images/جنون الفول.jpg',
+                pdf: 'books/رواية جون الفول.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية نح الوداع',
+                title: 'كتاب نحن الوداع',
+                author: 'خالد الصفتي',
+                image:'images/نحن الوداع.jpg',
+                pdf: 'books/رواية نحن الوداع.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية الاميرة المزيفة',
+                title: 'كتاب الاميرة المزيفة',
+                author: 'خالد الصفتي',
+                image:'images/الاميرة المزيفة.jpg',
+                pdf: 'books/رواية الاميرة المزبفة.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية ميلاتونين',
+                title: 'كتاب ميلاتونين',
+                author: 'خالد الصفتي',
+                image:'images/ميلاتونين.jpg',
+                pdf: 'books/رواية ميلاتونين.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية الكبسولة',
+                title: 'كتاب الكبسولة ',
+                author: 'خالد الصفتي',
+                image:'images/الكبسولة.jpg',
+                pdf: 'books/رواية الكبسولة.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية تراجيديا',
+                title: 'كتاب تراجيديا',
+                author: 'خالد الصفتي',
+                image:'images/تراجيديا.jpg',
+                pdf: 'books/رواية تراجيديا.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية المومياء',
+                title: 'كتاب المومياء',
+                author: 'خالد الصفتي',
+                image:'images/المومياء.jpg',
+                pdf: 'books/رواية المومياء.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية لميس',
+                title: 'كناب لميس',
+                author: 'خالد الصفتي',
+                image:'images/لميس.jpg',
+                pdf: 'books/رواية لميس.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية عاشورستان',
+                title: 'كتاب عاشورستان',
+                author: 'خالد الصفتي',
+                image:'images/عاشورستان.jpg',
+                pdf: 'books/رواية عاشورستان.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية رحلة الاخطار',
+                title: 'كتاب رحلة الاخطار',
+                author: 'خالد الصفتي',
+                image:'images/رحلة الاخطار.jpg',
+                pdf: 'books/رواية رحلة الاخطار.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية بودي جارد',
+                title: 'كتاب بودي جارد',
+                author: 'خالد الصفتي',
+                image:'images/بودي جارد.jpg',
+                pdf: 'books/رواية بودي جارد.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية دكتور هادي',
+                title: 'كتاب دكتور هادي',
+                author: 'خالد الصفتي',
+                image:'images/دكتور هادي.jpg',
+                pdf: 'books/رواية دكتور هادي.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية البحث عن فايق',
+                title: 'كتاب البحث الفايق',
+                author: 'خلد الصفتي',
+                image:'images/البحث عن فايق.jpg',
+                pdf: 'books/رواية البحث عن فايق.pdf',
+                category: 'أطفال',
+            }, 
+            {
+                id: 'رواية البورصة',
+                title: 'كتاب البورصة',
+                author: 'خالد الصفتي',
+                image:'images/البورصة.jpg',
+                pdf: 'books/رواية البورصة.pdf',
+                category: 'أطفال',
+            },
+            {
+                id: 'رواية الطائفة المكتنزة',
+                title: 'رواية الطائفة المكتنزة',
+                author: 'وائل رداد',
+                image:'images/الطائفة المكتنزة.jpg',
+                pdf: 'books/رواية الطائفة المكتنزة.pdf',
+                category: 'روايات',
+            },
+            {
+                id: 'رواية لا توجد وحوش هنا',
+                title: 'رواية لا توجد وحوش ',
+                author: 'وائل رداد',
+                image:'images/لا توجد وحوش هنا.jpg',
+                pdf: 'books/رواية لا توجد وحوش هنا.pdf',
+                category: 'كتب',
+            },
+          
+            // ... (بقية الكتب مع إضافة خاصية category لكل كتاب)
+        ];
+
+        // دالة لعرض قسم معين وإخفاء الباقي
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // تحديث محتوى المفضلة عند الانتقال إليها
+            if (sectionId === 'favorites') {
+                displayFavoriteBooks();
+            } else if (sectionId === 'home') {
+                displayBooks(allBooks); // إعادة عرض كل الكتب عند العودة للصفحة الرئيسية
+            }
+            
+            // إخفاء زر العودة للأعلى في الأقسام غير الرئيسية
+            if (sectionId !== 'home') {
+                document.getElementById('backToTop').classList.remove('show');
+            }
+        }
+
+        // دالة لعرض الروايات في قسم الرئيسية
+        function displayBooks(booksToDisplay) {
+            const booksContainer = document.getElementById('booksContainer');
+            booksContainer.innerHTML = ''; // مسح المحتوى القديم
+
+            const favoriteBookIds = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+
+            if (booksToDisplay.length === 0) {
+                booksContainer.innerHTML = '<p style="padding: 40px; text-align: center; font-size: 18px;">لم يتم العثور على أي روايات تطابق معايير البحث.</p>';
+                return;
+            }
+
+            booksToDisplay.forEach(book => {
+                const bookDiv = document.createElement('div');
+                bookDiv.classList.add('book');
+                bookDiv.setAttribute('data-id', book.id);
+                bookDiv.setAttribute('data-category', book.category || 'روايات');
+
+                const isFavorite = favoriteBookIds.includes(book.id);
+
+                bookDiv.innerHTML = `
+                    <img src="${book.image}" alt="${book.title}">
+                    <h3>${book.title} للكاتب/ة ${book.author}</h3>
+                    <div class="book-actions">
+                        <a href="${book.pdf}" target="_blank">قراءة الرواية</a>
+                        <button class="share-btn" data-book-title="${book.title}" data-book-url="${window.location.href + book.pdf}">
+                            <i class="fas fa-share-alt"></i> مشاركة
+                        </button>
+                    </div>
+                    <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-book-id="${book.id}">
+                        ${isFavorite ? '&#9829;' : '&#9825;'}
+                    </button>
+                `;
+                booksContainer.appendChild(bookDiv);
+            });
+
+            document.querySelectorAll('.favorite-btn').forEach(button => {
+                button.addEventListener('click', toggleFavorite);
+            });
+            document.querySelectorAll('.share-btn').forEach(button => {
+                button.addEventListener('click', shareBook);
+            });
+        }
+
+        // دالة للبحث عن الروايات
+        function filterBooks() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            
+            let filtered = allBooks;
+            
+            // تطبيق التصفية حسب النوع
+            if (activeFilter !== 'all') {
+                filtered = filtered.filter(book => 
+                    (book.category || 'روايات') === activeFilter
+                );
+            }
+            
+            // تطبيق البحث النصي
+            if (input) {
+                filtered = filtered.filter(book =>
+                    book.title.toLowerCase().includes(input) ||
+                    book.author.toLowerCase().includes(input)
+                );
+            }
+            
+            displayBooks(filtered);
+        }
+
+        // دالة لتبديل حالة المفضلة (إضافة/إزالة)
+        function toggleFavorite(event) {
+            const bookId = event.currentTarget.dataset.bookId;
+            let favoriteBookIds = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+
+            if (favoriteBookIds.includes(bookId)) {
+                favoriteBookIds = favoriteBookIds.filter(id => id !== bookId);
+                event.currentTarget.classList.remove('active');
+                event.currentTarget.innerHTML = '&#9825;';
+            } else {
+                favoriteBookIds.push(bookId);
+                event.currentTarget.classList.add('active');
+                event.currentTarget.innerHTML = '&#9829;';
+            }
+            localStorage.setItem('favoriteBooks', JSON.stringify(favoriteBookIds));
+        }
+
+        // دالة لعرض الروايات المفضلة في قسم المفضلة
+        function displayFavoriteBooks() {
+            const favoriteBooksContainer = document.getElementById('favoriteBooksContainer');
+            favoriteBooksContainer.innerHTML = ''; // مسح المحتوى القديم
+
+            const favoriteBookIds = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+
+            if (favoriteBookIds.length === 0) {
+                favoriteBooksContainer.innerHTML = `
+                    <p class="empty-favorites-message">
+                        لم تقم بإضافة أي رواية إلى قائمة المفضلة حتى الآن.<br>
+                        تصفح <a href="#" data-section="home" class="navbar-link">مكتبتنا الرائعة</a> لاكتشاف أعمال جديدة!
+                    </p>
+                `;
+                 // إضافة مستمع حدث للرابط داخل رسالة "المفضلة فارغة"
+                favoriteBooksContainer.querySelector('.navbar-link').addEventListener('click', (event) => {
+                    event.preventDefault();
+                    showSection('home');
+                });
+                return;
+            }
+
+            favoriteBookIds.forEach(bookId => {
+                const book = allBooks.find(b => b.id === bookId);
+                if (book) {
+                    const bookDiv = document.createElement('div');
+                    bookDiv.classList.add('book');
+                    bookDiv.setAttribute('data-id', book.id);
+
+                    bookDiv.innerHTML = `
+                        <img src="${book.image}" alt="${book.title}">
+                        <h3>${book.title} للكاتب/ة ${book.author}</h3>
+                        <div class="book-actions">
+                            <a href="${book.pdf}" target="_blank">قراءة الرواية</a>
+                            <button class="share-btn" data-book-title="${book.title}" data-book-url="${window.location.href + book.pdf}">
+                                <i class="fas fa-share-alt"></i> مشاركة
+                            </button>
+                        </div>
+                        <button class="remove-favorite-btn" data-book-id="${book.id}">X</button>
+                    `;
+                    favoriteBooksContainer.appendChild(bookDiv);
+                }
+            });
+
+            document.querySelectorAll('.remove-favorite-btn').forEach(button => {
+                button.addEventListener('click', removeFromFavorites);
+            });
+            document.querySelectorAll('.share-btn').forEach(button => {
+                button.addEventListener('click', shareBook);
+            });
+        }
+
+        // دالة لإزالة رواية من المفضلة
+        function removeFromFavorites(event) {
+            const bookId = event.currentTarget.dataset.bookId;
+            let favoriteBookIds = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+
+            favoriteBookIds = favoriteBookIds.filter(id => id !== bookId);
+            localStorage.setItem('favoriteBooks', JSON.stringify(favoriteBookIds));
+
+            displayFavoriteBooks(); // إعادة عرض الروايات المفضلة بعد الإزالة
+            displayBooks(allBooks); // تحديث عرض الصفحة الرئيسية للتأكد من تحديث حالة زر المفضلة
+        }
+
+        // دالة للمشاركة (تستخدم Web Share API إذا كانت متاحة)
+        function shareBook(event) {
+            const bookTitle = event.currentTarget.dataset.bookTitle;
+            const bookUrl = event.currentTarget.dataset.bookUrl;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: `شارك رواية ${bookTitle}`,
+                    text: `تحقق من هذه الرواية الرائعة: ${bookTitle}`,
+                    url: bookUrl,
+                })
+                .then(() => console.log('تمت المشاركة بنجاح.'))
+                .catch((error) => console.error('خطأ في المشاركة:', error));
+            } else {
+                navigator.clipboard.writeText(`تحقق من هذه الرواية الرائعة: ${bookTitle}\nالرابط: ${bookUrl}`)
+                    .then(() => alert('تم نسخ رابط الرواية إلى الحافظة! يمكنك مشاركته يدوياً.'))
+                    .catch(() => alert('لا يمكن نسخ الرابط تلقائياً. يرجى نسخ الرابط من شريط العنوان يدوياً.'));
+            }
+        }
+
+        // دالة لمعالجة إرسال نموذج التواصل (مثال فقط)
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('تم استلام رسالتك بنجاح! سيتم التواصل معك قريبًا.');
+            event.target.reset();
+        }
+
+        // دالة للتركيز على حقل البحث
+        function focusSearch() {
+            document.getElementById('searchInput').focus();
+        }
+
+        // دالة للعودة إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // عند تحميل الصفحة لأول مرة:
+        document.addEventListener('DOMContentLoaded', () => {
+            // إضافة مستمعي الأحداث لأزرار التنقل
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const sectionId = event.target.dataset.section;
+                    showSection(sectionId);
+                });
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار التصفية
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterBooks();
+                });
+            });
+            
+            // إعداد زر العودة للأعلى
+            const backToTopButton = document.getElementById('backToTop');
+            backToTopButton.addEventListener('click', scrollToTop);
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('show');
+                } else {
+                    backToTopButton.classList.remove('show');
+                }
+            });
+            
+            // عرض الصفحة الرئيسية عند التحميل
+            showSection('home');
+        });
+    </script>
+
+</body>
+</html>
